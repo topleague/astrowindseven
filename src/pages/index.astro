@@ -252,7 +252,7 @@ const marquee = ['Business', 'Website', 'Content', 'SEO', 'Social', 'Maintenance
     <div class="sx-head">
       <div class="sx-kicker sx-reveal">Based on a real client story</div>
       <h2 class="sx-h2 sx-reveal">Your first step could cost you more than it should.</h2>
-      <p class="sx-lead sx-reveal">A client came to us with a domain and logo already chosen.</p>
+      <p class="sx-lead sx-reveal">Choosing a domain, a brand name and a logo before there is a plan can lead to expensive rework. This is how it played out for one client.</p>
     </div>
  
     <!-- The pictures are decorative (aria-hidden); the captions carry the meaning. -->
@@ -267,7 +267,7 @@ const marquee = ['Business', 'Website', 'Content', 'SEO', 'Social', 'Maintenance
         <div class="rs-head"><span class="rs-n">2</span><h3 class="rs-t">Trademark conflict</h3></div>
         <p class="rs-d">Discovered after the website was ready.</p>
       </li>
-      <li class="rs-step sx-reveal" style="--d:.2s">
+      <li class="rs-step is-new sx-reveal" style="--d:.2s">
         <div class="rs-obj" aria-hidden="true"><div class="rs-bar"><span class="rs-logo">N</span><span class="rs-url">newname.com</span></div></div>
         <div class="rs-head"><span class="rs-n">3</span><h3 class="rs-t">Domain + logo abandoned</h3></div>
         <p class="rs-d">A change of name, domain and logo.</p>
@@ -595,6 +595,14 @@ const marquee = ['Business', 'Website', 'Content', 'SEO', 'Social', 'Maintenance
   .sx-page .sx-night.rs .sx-lead { max-width: 40em; font-size: 20px; color: var(--rs-text); }
  
   /* the three steps: a small picture, then number + title, then one line */
+  /* REAL CLIENT STORY. Calm state colours: neutral start, light red conflict, amber reset. No lime. Text 16px and up. */
+  .sx-page .sx-night.rs { --rs-ink: rgba(241,244,230,.92); --rs-text: rgba(241,244,230,.78); --rs-soft: rgba(241,244,230,.62); --rs-line: rgba(241,244,230,.16); --rs-red: #e8837b; --rs-amber: #e6b25a; background: linear-gradient(180deg, #0f1a1f, #15222a); }
+  .sx-page .sx-night.rs::before { display: none; }
+  .sx-page .sx-night.rs .sx-kicker { font-size: 16px; color: var(--rs-soft); }
+  .sx-page .sx-night.rs .sx-h2 { color: #fff; }
+  .sx-page .sx-night.rs .sx-lead { max-width: 44em; font-size: 20px; color: var(--rs-text); text-wrap: pretty; }
+ 
+  /* the three steps: a small picture, then number + title, then one line */
   .rs .rs-flow { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); column-gap: 56px; margin: 0; padding: 0; list-style: none; }
   .rs .rs-step { position: relative; margin: 0; }
   .rs .rs-obj { position: relative; padding-top: 22px; }
@@ -604,14 +612,17 @@ const marquee = ['Business', 'Website', 'Content', 'SEO', 'Social', 'Maintenance
   .rs .rs-logo { display: grid; place-items: center; flex: none; width: 32px; height: 32px; border: 1.5px solid var(--rs-soft); border-radius: 9px; color: var(--rs-text); font-size: 16px; font-weight: 700; }
   .rs .rs-url { font-size: 19px; color: var(--rs-ink); white-space: nowrap; }
   .rs .rs-tag { position: absolute; top: 4px; right: 16px; z-index: 1; padding: 2px 12px; border: 1px solid rgba(232,131,123,.55); border-radius: 999px; background: #2b2327; color: var(--rs-red); font-size: 16px; font-weight: 700; line-height: 1.35; }
-  .rs .is-bad .rs-bar { border-color: rgba(232,131,123,.55); }
+  .rs .is-bad .rs-bar { border-color: rgba(232,131,123,.55); background: rgba(232,131,123,.13); }
+  .rs .is-new .rs-bar { border-color: rgba(230,178,90,.5); background: rgba(230,178,90,.12); }
   .rs .is-bad .rs-logo { border-color: rgba(232,131,123,.7); }
+  .rs .is-new .rs-logo { border-color: rgba(230,178,90,.7); }
   .rs .is-bad .rs-url { color: var(--rs-soft); text-decoration: line-through; text-decoration-color: var(--rs-red); text-decoration-thickness: 2px; }
   .rs .rs-head { display: flex; align-items: center; gap: 12px; margin: 26px 0 8px; }
   .rs .rs-n { display: grid; place-items: center; flex: none; width: 32px; height: 32px; border: 1px solid var(--rs-line); border-radius: 50%; color: var(--rs-text); font-size: 16px; font-weight: 600; }
   .rs .is-bad .rs-n { border-color: var(--rs-red); color: var(--rs-red); }
+  .rs .is-new .rs-n { border-color: var(--rs-amber); color: var(--rs-amber); }
   .rs .rs-t { margin: 0; font-size: 22px; line-height: 1.2; color: var(--rs-ink); }
-  .sx-page .sx-night.rs .rs-d { margin: 0 0 0 44px; font-size: 18px; line-height: 1.5; color: var(--rs-text); }
+  .sx-page .sx-night.rs .rs-d { margin: 0 0 0 44px; font-size: 18px; line-height: 1.5; color: var(--rs-text); text-wrap: balance; }
   .sx-page .sx-night.rs .rs-foot { max-width: none; margin: 52px 0 0; padding-top: 26px; border-top: 1px solid var(--rs-line); font-size: 20px; line-height: 1.5; color: var(--rs-ink); }
  
   /* narrow screens: one step per row, no connectors */
