@@ -10,6 +10,17 @@ import { Image } from 'astro:assets';
 import purbaghatShot from '~/assets/images/work/purbaghat-masala.webp';
 import decyphrShot from '~/assets/images/work/decyphr.webp';
 
+// Short quote for the slider: whole sentences up to 170 characters, else a word-boundary cut with "…".
+const shortQuote = (paras) => {
+  const full = paras.join(' ').trim();
+  if (full.length <= 170) return { text: full, more: false };
+  const sentences = full.match(/[^.!?]+[.!?]+(\s|$)/g) || [];
+  let acc = '';
+  for (const s of sentences) { if ((acc + s).trim().length > 170) break; acc += s; }
+  if (acc.trim().length >= 70) return { text: acc.trim(), more: true };
+  return { text: full.slice(0, 170).replace(/\s+\S*$/, '').replace(/[,;:–-]$/, '') + '…', more: true };
+};
+
 const projects = [
   { name: 'Purbaghat Masala', kind: 'Custom WordPress child theme', url: 'https://asnagrofoods.com/', shot: purbaghatShot, alt: 'Purbaghat Masala website home page' },
   { name: 'Decyphr', kind: 'IT consultancy website', url: 'https://decyphr.com/', shot: decyphrShot, alt: 'Decyphr website home page' },
@@ -478,30 +489,39 @@ const marquee = ['Business', 'Website', 'Content', 'SEO', 'Social', 'Maintenance
     </section>
 
  <!-- 9. CLIENT WORK AND WEBSITE TESTIMONIALS -->
-   <section class="sx-section sx-alt pf" id="proof">
+<section class="sx-section sx-alt pf" id="proof">
       <div class="sx-wrap">
         <div class="sx-head">
           <div class="sx-kicker sx-reveal">Client work</div>
           <h2 class="sx-h2 sx-reveal">Websites we’ve built, and look after.</h2>
         </div>
 
-        <!-- Reviews first. Desktop: three cards side by side. Phone/tablet: swipe, next card peeks in. -->
-        <div class="pf-track" role="region" aria-label="Client reviews" tabindex="0">
-          {clientWork.map((c) => (
-            <figure class="pf-slide">
-              <blockquote class="pf-pull">“{c.paras.length > 1 ? c.pull : c.paras[0]}”</blockquote>
-              {c.paras.length > 1 && (
-                <details class="pf-more" open>
-                  <summary>Read full review</summary>
-                  {c.paras.map((p) => <p>{p}</p>)}
-                </details>
-              )}
-              <figcaption class="pf-who">
-                <span class="pf-badge" aria-hidden="true">{initials(c.name.replace(/^Prof\.\s*/, ''))}</span>
-                <span><strong>{c.name}</strong><small>{c.job}</small></span>
-              </figcaption>
-            </figure>
-          ))}
+        <!-- One quote at a time. Swipe (or use the arrows on desktop); the neighbours peek in at the edges. -->
+        <div class="pf-stage">
+          <div class="pf-track" role="region" aria-label="Client reviews" tabindex="0">
+            {clientWork.map((c) => {
+              const q = shortQuote(c.paras);
+              return (
+                <figure class="pf-slide">
+                  <blockquote class="sx-h2 pf-q">“{q.text}”</blockquote>
+                  {q.more && (
+                    <details class="pf-more">
+                      <summary>Read full review</summary>
+                      {c.paras.map((p) => <p>{p}</p>)}
+                    </details>
+                  )}
+                  <figcaption class="pf-who">
+                    <span class="pf-badge" aria-hidden="true">{initials(c.name.replace(/^Prof\.\s*/, ''))}</span>
+                    <span><strong>{c.name}</strong><small>{c.job}</small></span>
+                  </figcaption>
+                </figure>
+              );
+            })}
+          </div>
+          <div class="pf-nav">
+            <button type="button" class="pf-prev" aria-label="Previous review"><svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2"><path d="M15 5l-7 7 7 7"/></svg></button>
+            <button type="button" class="pf-next" aria-label="Next review"><svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2"><path d="M9 5l7 7-7 7"/></svg></button>
+          </div>
         </div>
 
         <!-- Proof below the words -->
@@ -523,10 +543,10 @@ const marquee = ['Business', 'Website', 'Content', 'SEO', 'Social', 'Maintenance
     </section>
 
     <script>
-      // Phones and tablets: start with the full review folded. No JS: it stays open.
-      const mq = window.matchMedia('(max-width: 999px)');
-      const fold = () => document.querySelectorAll('.pf-more').forEach((d) => ((d as HTMLDetailsElement).open = !mq.matches));
-      fold(); mq.addEventListener('change', fold);
+      const t = document.querySelector('.pf-track');
+      const step = (d) => { const s = t.querySelector('.pf-slide'); t.scrollBy({ left: d * (s.offsetWidth + 56), behavior: 'smooth' }); };
+      document.querySelector('.pf-prev')?.addEventListener('click', () => step(-1));
+      document.querySelector('.pf-next')?.addEventListener('click', () => step(1));
     </script>
 
     <!-- 10. MARQUEE -->
@@ -630,30 +650,33 @@ const marquee = ['Business', 'Website', 'Content', 'SEO', 'Social', 'Maintenance
   @media (max-width: 900px) { .rs .rs-flow { grid-template-columns: minmax(0, 1fr); row-gap: 40px; max-width: 520px; } .rs .rs-step .rs-obj::before, .rs .rs-step .rs-obj::after { display: none; } }
 
 /*___________________________________🟢 NEW CLIENT WORK CSS ¯\_(ツ)_/¯ NEW CLIENT WORK CSS 🟢 ___________________________________*/
-/* CLIENT WORK. Reviews first, then screenshots. No tabs, eyebrow, blurb or lime. Text 16px and up. */
+/* CLIENT WORK. One large quote at a time, neighbours fade at the edges. No cards, tabs, eyebrow or lime. Text 16px and up. */
   .sx-page .pf .sx-kicker { font-size: 16px; }
-  .pf .pf-track { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 22px; margin: 0 0 56px; }
-  .pf .pf-slide { display: flex; flex-direction: column; margin: 0; padding: 32px 28px 26px; border: 1px solid var(--line); border-radius: 22px; background: var(--card); }
-  .pf .pf-pull { margin: 0 0 18px; font-size: clamp(21px, 2vw, 24px); line-height: 1.35; font-weight: 600; color: var(--ink); text-wrap: balance; }
-  .pf .pf-more { margin: 0 0 24px; }
-  .pf .pf-more summary { display: none; width: fit-content; cursor: pointer; font-size: 16px; font-weight: 700; color: var(--ink); text-decoration: underline; text-underline-offset: 4px; }
-  .pf .pf-more p { margin: 0 0 12px; font-size: 16px; line-height: 1.65; color: var(--muted); }
-  .pf .pf-more p:last-child { margin: 0; }
-  .pf .pf-who { display: flex; align-items: center; gap: 12px; margin-top: auto; padding-top: 18px; border-top: 1px solid var(--line); }
-  .pf .pf-badge { display: grid; place-items: center; flex: none; width: 40px; height: 40px; border: 1px solid var(--line); border-radius: 50%; background: var(--alt); color: var(--muted); font-size: 16px; font-weight: 600; }
-  .pf .pf-who strong, .pf .pf-who small { display: block; }
-  .pf .pf-who strong { font-size: 16px; color: var(--ink); }
-  .pf .pf-who small { margin-top: 2px; font-size: 16px; color: var(--muted); }
+  .pf .pf-stage { --w: min(720px, 60vw); margin-bottom: 64px; }
+  .pf .pf-track { display: flex; align-items: flex-start; gap: 56px; padding: 8px calc((100% - var(--w)) / 2) 16px; overflow-x: auto; scroll-snap-type: x mandatory; scrollbar-width: none; -webkit-mask-image: linear-gradient(90deg, transparent, #000 16%, #000 84%, transparent); mask-image: linear-gradient(90deg, transparent, #000 16%, #000 84%, transparent); }
+  .pf .pf-track::-webkit-scrollbar { display: none; }
+  .pf .pf-slide { flex: 0 0 var(--w); margin: 0; text-align: center; scroll-snap-align: center; }
+  .pf .pf-q { max-width: none; margin: 0 0 28px; font-size: clamp(24px, 2.7vw, 34px); line-height: 1.32; font-weight: 500; color: var(--ink); text-wrap: balance; }
+  .pf .pf-more { margin: 0 auto 28px; max-width: 34em; text-align: left; }
+  .pf .pf-more summary::-webkit-details-marker { display: none; }
+  .pf .pf-more summary { list-style: none; width: fit-content; margin: 0 auto; cursor: pointer; font-size: 16px; font-weight: 700; color: var(--ink); text-decoration: underline; text-underline-offset: 4px; }
+  .pf .pf-more[open] summary { margin-bottom: 16px; }
+  .pf .pf-more p { margin: 0 0 12px; font-size: 17px; line-height: 1.65; color: var(--muted); }
+  .pf .pf-who { display: inline-flex; align-items: center; gap: 12px; text-align: left; }
+  .pf .pf-badge { display: grid; place-items: center; flex: none; width: 44px; height: 44px; border-radius: 50%; background: var(--night); color: #fff; font-size: 16px; font-weight: 600; }
+  .pf .pf-who strong, .pf .pf-who small { display: block; font-size: 16px; }
+  .pf .pf-who strong { color: var(--ink); }
+  .pf .pf-who small { margin-top: 2px; color: var(--muted); }
+  .pf .pf-nav { display: flex; justify-content: center; gap: 12px; margin-top: 8px; }
+  .pf .pf-nav button { display: grid; place-items: center; width: 44px; height: 44px; border: 1px solid var(--line); border-radius: 50%; background: var(--card); color: var(--ink); cursor: pointer; }
+  .pf .pf-nav button:hover { border-color: var(--ink); }
+  @media (hover: none) { .pf .pf-nav { display: none; } }
 
-  /* under 1000px: swipe, next card peeks in */
+  /* phones and tablets: wider slide, a sliver of the next one */
   @media (max-width: 999px) {
-    .pf .pf-track { display: flex; gap: 16px; margin-inline: -20px; padding: 0 20px 4px; overflow-x: auto; scroll-snap-type: x mandatory; scroll-padding-inline: 20px; scrollbar-width: none; -webkit-overflow-scrolling: touch; }
-    .pf .pf-track::-webkit-scrollbar { display: none; }
-    .pf .pf-slide { flex: 0 0 min(84%, 440px); scroll-snap-align: start; padding: 28px 22px 22px; }
-    .pf .pf-more { margin-bottom: 18px; }
-    .pf .pf-more summary { display: block; }
-    .pf .pf-more[open] summary { margin-bottom: 14px; }
+    .pf .pf-stage { --w: min(86vw, 520px); margin-inline: -20px; margin-bottom: 48px; }
+    .pf .pf-track { gap: 24px; -webkit-mask-image: none; mask-image: none; }
+    .pf .pf-q { font-size: 22px; }
   }
-  @media (min-width: 600px) and (max-width: 999px) { .pf .pf-slide { flex-basis: 62%; } }
 
 </style>
