@@ -564,13 +564,15 @@ const marquee = ['Business', 'Website', 'Content', 'SEO', 'Social', 'Maintenance
   .quote-mark { position: absolute; right: 20px; top: 4px; font-family: Georgia, serif; font-size: 100px; line-height: 1; color: var(--green); opacity: .12; }
   .testimonial-card blockquote { position: relative; margin: 0 0 30px; font-size: 17px; line-height: 1.75; color: var(--ink); }
   .quote-person { display: flex; align-items: center; gap: 12px; border-top: 1px solid var(--line); padding-top: 18px; }
-  .quote-initial { width: 38px; height: 38px; display: grid; place-items: center; border-radius: 50%; background: var(--night); color: var(--lime); font-weight: 850; }
+  .quote-initial {background: var(--night); width: 38px; height: 38px; color: #fff; border-radius: 50%; place-items: center; font-weight: 850; display: grid; font-family: Mona Bold, sans-serif; font-weight: 600; font-size: 14px;}
+  /* .quote-initial { width: 38px; height: 38px; display: grid; place-items: center; border-radius: 50%; background: var(--night); color: var(--lime); font-weight: 850; } */
   .quote-person strong, .quote-person small { display: block; }
   .quote-person strong { font-size: 13px; color: var(--ink); }
   .quote-person small { font-size: 11px; color: var(--muted); margin-top: 3px; }
   .testimonial-card blockquote p { margin: 0 0 14px; color: var(--ink); }
   .testimonial-card blockquote p:last-child { margin-bottom: 0; }
   @media (max-width: 980px) { .proof-layout { grid-template-columns: 1fr; } }
+  @media (max-width: 430px) { .proof-intro {display: none;} }
 
 
 .work-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 22px; margin-bottom: 56px; }
