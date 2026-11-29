@@ -758,7 +758,7 @@ color: #000;
 }
 .sx-page .sx-tab:hover { transform: translateY(-2px); }
 .sx-page .sx-tab[aria-selected="true"] { background: #17242b; color: var(--lime); border-color: #17242b; }
-.dark .sx-page .sx-tab[aria-selected="true"] { background: var(--lime); color: #17242b; border-color: var(--lime); }
+.dark .sx-page .sx-tab[aria-selected="true"] { background: var(--lime); color: #17242b!important; border-color: var(--lime); }
 .sx-page .sx-tab:focus-visible { outline: 2px solid var(--red); outline-offset: 3px; }
 .sx-page .sx-panel { margin-bottom: 40px; }
 .sx-js .sx-page .sx-panel { margin-bottom: 0; }
