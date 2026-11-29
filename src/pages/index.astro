@@ -478,55 +478,56 @@ const marquee = ['Business', 'Website', 'Content', 'SEO', 'Social', 'Maintenance
     </section>
 
  <!-- 9. CLIENT WORK AND WEBSITE TESTIMONIALS -->
-    <section class="sx-section sx-alt" id="proof">
+   <section class="sx-section sx-alt pf" id="proof">
       <div class="sx-wrap">
         <div class="sx-head">
           <div class="sx-kicker sx-reveal">Client work</div>
           <h2 class="sx-h2 sx-reveal">Websites we’ve built, and look after.</h2>
         </div>
-        <!-- TODO: a strip of 4 to 6 more projects (name, one line, link or screenshot) can sit under this block. -->
-<div class="work-grid">
-  {projects.map((p) => (
-    <a class="work-card" href={p.url} target="_blank" rel="noopener">
-      <div class="work-frame">
-        <div class="work-bar" aria-hidden="true"><i></i><i></i><i></i></div>
-        <Image src={p.shot} alt={p.alt} loading="lazy" />
-      </div>
-      <div class="work-meta">
-        <div><b>{p.name}</b><span>{p.kind}</span></div>
-        <span class="work-go">Visit site ↗</span>
-      </div>
-    </a>
-  ))}
-</div>
-        <div data-sx-tabs>
-          <div class="sx-tabs" role="tablist" aria-label="Client reviews">
-            {clientWork.map((c, i) => (
-              <button class="sx-tab" role="tab" type="button" aria-selected={i === 0 ? 'true' : 'false'}>{c.tab}</button>
-            ))}
-          </div>
+
+        <!-- Reviews first. Desktop: three cards side by side. Phone/tablet: swipe, next card peeks in. -->
+        <div class="pf-track" role="region" aria-label="Client reviews" tabindex="0">
           {clientWork.map((c) => (
-            <div class="sx-panel" role="tabpanel">
-              <div class="proof-layout">
-                <div class="proof-intro">
-                  <div class="sx-card-k" style="margin:0 0 14px">{c.project}</div>
-                  <h3 class="sx-h2 proof-pull">“{c.pull}”</h3>
-                  <p class="sx-lead">{c.blurb}</p>
-                </div>
-                <article class="testimonial-card">
-                  <span class="quote-mark" aria-hidden="true">“</span>
-                  <blockquote>{c.paras.map((p) => <p>{p}</p>)}</blockquote>
-                  <div class="quote-person">
-                    <span class="quote-initial" aria-hidden="true">{initials(c.name.replace(/^Prof\.\s*/, ''))}</span>
-                    <span><strong>{c.name}</strong><small>{c.job}</small></span>
-                  </div>
-                </article>
+            <figure class="pf-slide">
+              <blockquote class="pf-pull">“{c.paras.length > 1 ? c.pull : c.paras[0]}”</blockquote>
+              {c.paras.length > 1 && (
+                <details class="pf-more" open>
+                  <summary>Read full review</summary>
+                  {c.paras.map((p) => <p>{p}</p>)}
+                </details>
+              )}
+              <figcaption class="pf-who">
+                <span class="pf-badge" aria-hidden="true">{initials(c.name.replace(/^Prof\.\s*/, ''))}</span>
+                <span><strong>{c.name}</strong><small>{c.job}</small></span>
+              </figcaption>
+            </figure>
+          ))}
+        </div>
+
+        <!-- Proof below the words -->
+        <div class="work-grid">
+          {projects.map((p) => (
+            <a class="work-card" href={p.url} target="_blank" rel="noopener">
+              <div class="work-frame">
+                <div class="work-bar" aria-hidden="true"><i></i><i></i><i></i></div>
+                <Image src={p.shot} alt={p.alt} loading="lazy" />
               </div>
-            </div>
+              <div class="work-meta">
+                <div><b>{p.name}</b><span>{p.kind}</span></div>
+                <span class="work-go">Visit site ↗</span>
+              </div>
+            </a>
           ))}
         </div>
       </div>
     </section>
+
+    <script>
+      // Phones and tablets: start with the full review folded. No JS: it stays open.
+      const mq = window.matchMedia('(max-width: 999px)');
+      const fold = () => document.querySelectorAll('.pf-more').forEach((d) => ((d as HTMLDetailsElement).open = !mq.matches));
+      fold(); mq.addEventListener('change', fold);
+    </script>
 
     <!-- 10. MARQUEE -->
     <div class="sx-marquee" aria-hidden="true">
@@ -627,5 +628,32 @@ const marquee = ['Business', 'Website', 'Content', 'SEO', 'Social', 'Maintenance
  
   /* narrow screens: one step per row, no connectors */
   @media (max-width: 900px) { .rs .rs-flow { grid-template-columns: minmax(0, 1fr); row-gap: 40px; max-width: 520px; } .rs .rs-step .rs-obj::before, .rs .rs-step .rs-obj::after { display: none; } }
+
+/*___________________________________🟢 NEW CLIENT WORK CSS ¯\_(ツ)_/¯ NEW CLIENT WORK CSS 🟢 ___________________________________*/
+/* CLIENT WORK. Reviews first, then screenshots. No tabs, eyebrow, blurb or lime. Text 16px and up. */
+  .sx-page .pf .sx-kicker { font-size: 16px; }
+  .pf .pf-track { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 22px; margin: 0 0 56px; }
+  .pf .pf-slide { display: flex; flex-direction: column; margin: 0; padding: 32px 28px 26px; border: 1px solid var(--line); border-radius: 22px; background: var(--card); }
+  .pf .pf-pull { margin: 0 0 18px; font-size: clamp(21px, 2vw, 24px); line-height: 1.35; font-weight: 600; color: var(--ink); text-wrap: balance; }
+  .pf .pf-more { margin: 0 0 24px; }
+  .pf .pf-more summary { display: none; width: fit-content; cursor: pointer; font-size: 16px; font-weight: 700; color: var(--ink); text-decoration: underline; text-underline-offset: 4px; }
+  .pf .pf-more p { margin: 0 0 12px; font-size: 16px; line-height: 1.65; color: var(--muted); }
+  .pf .pf-more p:last-child { margin: 0; }
+  .pf .pf-who { display: flex; align-items: center; gap: 12px; margin-top: auto; padding-top: 18px; border-top: 1px solid var(--line); }
+  .pf .pf-badge { display: grid; place-items: center; flex: none; width: 40px; height: 40px; border: 1px solid var(--line); border-radius: 50%; background: var(--alt); color: var(--muted); font-size: 16px; font-weight: 600; }
+  .pf .pf-who strong, .pf .pf-who small { display: block; }
+  .pf .pf-who strong { font-size: 16px; color: var(--ink); }
+  .pf .pf-who small { margin-top: 2px; font-size: 16px; color: var(--muted); }
+
+  /* under 1000px: swipe, next card peeks in */
+  @media (max-width: 999px) {
+    .pf .pf-track { display: flex; gap: 16px; margin-inline: -20px; padding: 0 20px 4px; overflow-x: auto; scroll-snap-type: x mandatory; scroll-padding-inline: 20px; scrollbar-width: none; -webkit-overflow-scrolling: touch; }
+    .pf .pf-track::-webkit-scrollbar { display: none; }
+    .pf .pf-slide { flex: 0 0 min(84%, 440px); scroll-snap-align: start; padding: 28px 22px 22px; }
+    .pf .pf-more { margin-bottom: 18px; }
+    .pf .pf-more summary { display: block; }
+    .pf .pf-more[open] summary { margin-bottom: 14px; }
+  }
+  @media (min-width: 600px) and (max-width: 999px) { .pf .pf-slide { flex-basis: 62%; } }
 
 </style>
