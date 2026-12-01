@@ -41,7 +41,16 @@ const structuredData = [
     name: SITE?.name,
     url: SITE?.site,
     logo: new URL(favIconSvg.src, SITE?.site).toString(),
-    ...(METADATA?.twitter?.handle ? { sameAs: [`https://x.com/${METADATA.twitter.handle.replace(/^@/, '')}`] } : {}),
+    sameAs: [
+      ...(METADATA?.twitter?.handle ? [`https://x.com/${METADATA.twitter.handle.replace(/^@/, '')}`] : []),
+      'https://www.linkedin.com/company/seo-content-writer/',
+    ],
+    contactPoint: {
+      '@type': 'ContactPoint',
+      contactType: 'customer service',
+      email: 'hello@topleaguetech.com',
+      availableLanguage: ['English'],
+    },
   },
 ];
 
