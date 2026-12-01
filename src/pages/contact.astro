@@ -244,7 +244,7 @@ const next = [
           if (!res.ok) throw new Error('bad response');
           form.reset();
           status.textContent = 'Thank you! We typically respond within 24 business hours.';
-        } catch (e) {
+        } catch {
           status.classList.add('is-error');
           status.textContent = `Something went wrong. Please email us at ${email}.`;
         }
