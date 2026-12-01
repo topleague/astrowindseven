@@ -56,15 +56,6 @@ const structuredData = [
 
 const contactLink = '/contact/';
 
-// ---------------------------------------------------------------------------
-// PLACEHOLDERS: every value in [square brackets] below is NOT real yet.
-// Search this file for "[" or "TODO" and replace before launch.
-// ---------------------------------------------------------------------------
-const P = {
-  phone: '[phone / WhatsApp number]',            // TODO
-  city: 'Bhubaneswar, Odisha, India',            // confirm wording
-};
-
 const stats = [
   { n: 16, l: 'years running Top League' },          // TODO confirm: company since 2010, kept separate from the founder's own experience
   { n: 30, s: '+', l: 'websites built recently' },
@@ -142,19 +133,7 @@ const topLeagueWay = [
 ];
 const tabNames = ['Starting point', 'Budget', 'Foundations', 'SEO', 'Content', 'After launch'];
 
-const mistake = [
-  { t: 'Domain + logo', d: 'Chosen before the website was planned.' },
-  { t: 'Trademark conflict', d: 'Discovered after the website was ready.' },
-  { t: 'Domain + logo abandoned', d: 'A change of name, domain and logo.' },
-];
-
-const initials = (name) => name.trim().split(/\s+/).map((w) => w[0]).slice(0, 2).join('').toUpperCase();
-
-// Orbit: five layers around the website
-const orbit = ['Domain', 'Content', 'SEO', 'Social', 'Support'].map((label, i) => {
-  const a = (-90 + i * 72) * Math.PI / 180;
-  return { label, i, x: Math.round(270 + 165 * Math.cos(a)), y: Math.round(230 + 165 * Math.sin(a)) };
-});
+const initials = (name: string) => name.trim().split(/\s+/).map((w: string) => w[0]).slice(0, 2).join('').toUpperCase();
 
 const marquee = ['Business', 'Website', 'Content', 'SEO', 'Social', 'Maintenance'].join(' ✦ ') + ' ✦ ';
 ---
