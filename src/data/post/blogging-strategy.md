@@ -1,6 +1,6 @@
 ---
 title: "Blogging strategy for small businesses"
-excerpt: "How to plan a business blog that lasts: set a purpose, know your audience, build a content calendar, find topics, write faster and measure what works."
+excerpt: "Plan a business blog that lasts: choose topics, build a content calendar, pick simple tools, set a publishing schedule and measure what works."
 image: "~/assets/images/blog/blogging-strategy.webp"
 imageAlt: "Cover graphic for the article \"Blogging strategy for small businesses\", in the Content Marketing category"
 publishDate: 2014-07-31T00:00:00+05:30
@@ -12,8 +12,8 @@ tags:
   - content planning
   - strategy
 metadata:
-  title: "Blogging Strategy for Small Businesses"
-  description: "How to plan a business blog that lasts: set a purpose, know your audience, build a content calendar, find topics, write faster and measure what works."
+  title: "Content Calendar & Blog Strategy"
+  description: "Plan a business blog that lasts: choose topics, build a content calendar, pick simple tools, set a publishing schedule and measure what works."
 ---
 
 Most business blogs fail quietly. They start with enthusiasm, publish a dozen posts, and then go silent because nobody decided what the blog was for or how it would be kept going. A blog is a long-term asset, and it works best with a small plan made before the first post.
@@ -56,6 +56,10 @@ Choose three to six broad themes that match your business, such as "Pricing", "H
 ### Build a calendar
 
 A content calendar is just a spreadsheet or shared document listing planned topics, who is writing, target dates and the keyword or question each post answers. Start by listing a month or two of ideas. If you plan one post a week, aim for at least eight to ten headlines before you begin. If you cannot find that many, narrow or reconsider the focus of the blog.
+
+### Choose a calendar tool that fits the team
+
+Start with what your team already uses. A shared spreadsheet is enough for one writer or a small team. A project board helps when several people need to draft, review and approve. A dedicated calendar platform earns its place only when it simplifies recurring workflows, reminders and hand-offs. The best tool is the one your team will keep updated.
 
 Leave room for timely topics, and revisit the plan monthly.
 

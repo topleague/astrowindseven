@@ -56,3 +56,12 @@
 
 /whatsapp/ https://wa.me/917978912869?text=Hi%20Top%20League%2C%20I%27d%20like%20to%20talk%20about%20a%20website. 302
 /whatsapp  https://wa.me/917978912869?text=Hi%20Top%20League%2C%20I%27d%20like%20to%20talk%20about%20a%20website. 302
+# Legacy URLs with recent Search Console impressions; redirect to the closest current guide
+/content-calendar-tools/ /blogging-strategy/ 301
+/content-calendar-tools /blogging-strategy/ 301
+/how-to-use-ninja-forms/ /wordpress-plugins/ 301
+/how-to-use-ninja-forms /wordpress-plugins/ 301
+/directory-submission/ /directory-listing-local-business/ 301
+/directory-submission /directory-listing-local-business/ 301
+/viral-content-examples/ /content-marketing-guide/ 301
+/viral-content-examples /content-marketing-guide/ 301

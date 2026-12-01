@@ -74,7 +74,10 @@ export const headerData = {
 
 export const footerData = {
   links: [
-    { text: 'Chat on WhatsApp', href: '/whatsapp/' },
+    {
+      title: 'Quick links',
+      links: [{ text: 'Chat on WhatsApp', href: '/whatsapp/' }],
+    },
   ],
 
   secondaryLinks: [

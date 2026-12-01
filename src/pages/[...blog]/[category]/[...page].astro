@@ -38,9 +38,25 @@ const breadcrumbs = [
     : [{ text: category.title }]),
 ];
 
+const categoryDescriptions: Record<string, string> = {
+  'Content Marketing':
+    'Planning and strategy for small-business content: blog ideas, editorial calendars, useful formats and ways to measure results.',
+  'Content Writing':
+    'Guidance on writing useful web content, from research and structure to editing, clarity and audience-focused articles.',
+  Copywriting:
+    'Advice on website copy, headlines, product messaging and calls to action that help turn readers into enquiries.',
+  SEO: 'Practical SEO guidance for small businesses, covering keywords, local search, technical basics and useful content.',
+  Website:
+    'Guides to website planning, landing pages, usability and improvements that help small-business sites work better.',
+  WordPress:
+    'WordPress guidance for business websites, including plugins, hosting, security, performance and maintenance.',
+};
+
 const metadata = {
   title: `Category '${category.title}'${currentPage > 1 ? ` — Page ${currentPage}` : ''}`,
-  description: `Articles in the ${category.title} category of the Top League blog.`,
+  description:
+    categoryDescriptions[category.title] ??
+    `Explore ${category.title} articles from Top League Technologies, with practical guidance for small businesses.`,
   robots: {
     index: blogCategoryRobots?.index,
     follow: blogCategoryRobots?.follow,

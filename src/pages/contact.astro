@@ -4,12 +4,14 @@ import SxEffects from '~/components/sx/SxEffects.astro';
 import { Icon } from 'astro-icon/components';
 
 const metadata = {
-  title: 'Contact Top League Technologies',
+  title: 'Contact Us',
   description:
-    'Start with the business, the goal and the budget. Send us a message and we will work out the digital plan from there. Our team typically responds within 24 business hours.',
+    'Contact Top League Technologies about website development, content or SEO. Share your goals and budget; we typically reply within 24 business hours.',
 };
 
 const email = 'hello@topleaguetech.com';
+const phone = '+91 94395 80258';
+const phoneHref = '+919439580258';
 
 // Where the form is sent. Leave empty to open the visitor's email app with the
 // message pre-filled (works on any static host). To receive messages directly,
@@ -90,11 +92,18 @@ const next = [
                 <div class="sx-p-d"><a href={`mailto:${email}`}>{email}</a></div>
               </div>
             </li>
+            <li class="sx-reveal" style="--d:.15s">
+              <span class="sx-ico" aria-hidden="true"><Icon name="tabler:phone" class="h-5 w-5" /></span>
+              <div>
+                <div class="sx-p-t">Phone</div>
+                <div class="sx-p-d"><a href={`tel:${phoneHref}`}>{phone}</a></div>
+              </div>
+            </li>
             <li class="sx-reveal" style="--d:.2s">
               <span class="sx-ico" aria-hidden="true"><Icon name="tabler:map-pin" class="h-5 w-5" /></span>
               <div>
                 <div class="sx-p-t">Location</div>
-                <div class="sx-p-d">Bhubaneswar, India. Clients across the globe.</div>
+                <div class="sx-p-d">Ghanshyam Enclave, Plot No. 281, B5, Mayfair Lagoon Road, Jayadev Vihar, Bhubaneswar, Odisha 751013, India. Serving clients across the globe.</div>
               </div>
             </li>
             <li class="sx-reveal" style="--d:.3s">
@@ -203,10 +212,11 @@ const next = [
 
 <script>
   function initContactForm() {
-    const form = document.getElementById('contact-form');
+    const form = document.getElementById('contact-form') as HTMLFormElement | null;
     if (!form || form.dataset.ready) return;
     form.dataset.ready = '1';
-    const status = document.getElementById('contact-status');
+    const status = document.getElementById('contact-status') as HTMLElement | null;
+    if (!status) return;
     const endpoint = form.dataset.endpoint;
     const email = form.dataset.email;
 
@@ -225,7 +235,8 @@ const next = [
 
       let ok = true;
       [['name', name], ['email', /\S+@\S+\.\S+/.test(from) ? from : ''], ['message', message]].forEach(([field, value]) => {
-        const el = form.elements[field];
+        const el = form.querySelector<HTMLElement>(`[name="${field}"]`);
+        if (!el) return;
         el.classList.toggle('is-bad', !value);
         if (!value) ok = false;
       });
@@ -242,7 +253,7 @@ const next = [
           if (!res.ok) throw new Error('bad response');
           form.reset();
           status.textContent = 'Thank you! We typically respond within 24 business hours.';
-        } catch (e) {
+        } catch {
           status.classList.add('is-error');
           status.textContent = `Something went wrong. Please email us at ${email}.`;
         }

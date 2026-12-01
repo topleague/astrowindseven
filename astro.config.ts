@@ -51,7 +51,7 @@ export default defineConfig({
   integrations: [
     sitemap({
       filter: (page) =>
-        !/\/(tag|tags|categories|right)(\/|$)|\/blog\/\d+/.test(
+        !/\/(tag|tags|right)(\/|$)|\/blog\/\d+/.test(
           new URL(page).pathname.replace(/\/$/, '')
         ),
     }),

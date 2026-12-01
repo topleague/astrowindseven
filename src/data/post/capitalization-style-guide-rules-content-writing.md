@@ -12,7 +12,7 @@ tags:
   - editing
   - headlines
 metadata:
-  title: "Capitalization Rules for Headlines and Subheadings"
+  title: "Headline Capitalization Rules"
   description: "Title case or sentence case? A plain guide to capitalizing headlines and subheadings, why style guides differ, and how to keep your site consistent."
 ---
 

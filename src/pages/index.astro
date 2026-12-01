@@ -3,7 +3,6 @@ import Layout from '~/layouts/PageLayout.astro';
 import SxEffects from '~/components/sx/SxEffects.astro';
 import StructuredData from '~/components/common/StructuredData.astro';
 import { SITE, METADATA, I18N } from 'astrowind:config';
-import favIconSvg from '~/assets/favicons/favicon.svg';
 import { Icon } from 'astro-icon/components';
 
 import { Image } from 'astro:assets';
@@ -16,9 +15,9 @@ const projects = [
 ];
 
 const metadata = {
-  title: 'Website Design & Development in Bhubaneswar | Top League',
+  title: 'Website Development & SEO Company | Top League Technologies',
   description:
-    'Website design and development in Bhubaneswar, planned around your goals and budget, with content, SEO and maintenance. Clients across India and worldwide.',
+    'Website development and SEO for small businesses in Bhubaneswar and beyond. Plan your website, content and search visibility around your goals and budget.',
   ignoreTitleTemplate: true,
 };
 
@@ -36,25 +35,40 @@ const structuredData = [
   },
   {
     '@context': 'https://schema.org',
-    '@type': 'Organization',
+    '@type': ['Organization', 'ProfessionalService'],
     '@id': organizationId,
     name: SITE?.name,
     url: SITE?.site,
-    logo: new URL(favIconSvg.src, SITE?.site).toString(),
-    ...(METADATA?.twitter?.handle ? { sameAs: [`https://x.com/${METADATA.twitter.handle.replace(/^@/, '')}`] } : {}),
+    logo: new URL('/favicon.svg', SITE?.site).toString(),
+    telephone: '+91 94395 80258',
+    address: {
+      '@type': 'PostalAddress',
+      streetAddress: 'Plot No. 281, B5, Ghanshyam Enclave, Mayfair Lagoon Road, Jayadev Vihar',
+      addressLocality: 'Bhubaneswar',
+      addressRegion: 'Odisha',
+      postalCode: '751013',
+      addressCountry: 'IN',
+    },
+    areaServed: ['Bhubaneswar', 'Odisha', 'India', 'Worldwide'],
+    sameAs: [
+      ...(METADATA?.twitter?.handle ? [`https://x.com/${METADATA.twitter.handle.replace(/^@/, '')}`] : []),
+    ],
+    brand: {
+      '@type': 'Brand',
+      name: 'SEO Content Writer',
+      sameAs: ['https://www.linkedin.com/company/seo-content-writer/'],
+    },
+    contactPoint: {
+      '@type': 'ContactPoint',
+      contactType: 'customer service',
+      email: 'hello@topleaguetech.com',
+      telephone: '+91 94395 80258',
+      availableLanguage: ['English'],
+    },
   },
 ];
 
 const contactLink = '/contact/';
-
-// ---------------------------------------------------------------------------
-// PLACEHOLDERS: every value in [square brackets] below is NOT real yet.
-// Search this file for "[" or "TODO" and replace before launch.
-// ---------------------------------------------------------------------------
-const P = {
-  phone: '[phone / WhatsApp number]',            // TODO
-  city: 'Bhubaneswar, Odisha, India',            // confirm wording
-};
 
 const stats = [
   { n: 16, l: 'years running Top League' },          // TODO confirm: company since 2010, kept separate from the founder's own experience
@@ -133,19 +147,7 @@ const topLeagueWay = [
 ];
 const tabNames = ['Starting point', 'Budget', 'Foundations', 'SEO', 'Content', 'After launch'];
 
-const mistake = [
-  { t: 'Domain + logo', d: 'Chosen before the website was planned.' },
-  { t: 'Trademark conflict', d: 'Discovered after the website was ready.' },
-  { t: 'Domain + logo abandoned', d: 'A change of name, domain and logo.' },
-];
-
-const initials = (name) => name.trim().split(/\s+/).map((w) => w[0]).slice(0, 2).join('').toUpperCase();
-
-// Orbit: five layers around the website
-const orbit = ['Domain', 'Content', 'SEO', 'Social', 'Support'].map((label, i) => {
-  const a = (-90 + i * 72) * Math.PI / 180;
-  return { label, i, x: Math.round(270 + 165 * Math.cos(a)), y: Math.round(230 + 165 * Math.sin(a)) };
-});
+const initials = (name: string) => name.trim().split(/\s+/).map((w: string) => w[0]).slice(0, 2).join('').toUpperCase();
 
 const marquee = ['Business', 'Website', 'Content', 'SEO', 'Social', 'Maintenance'].join(' ✦ ') + ' ✦ ';
 ---
@@ -189,6 +191,7 @@ const marquee = ['Business', 'Website', 'Content', 'SEO', 'Social', 'Maintenance
   </svg>
  
   <div class="hc-inner">
+    <p style="margin:0 0 18px;font-size:14px;font-weight:700;letter-spacing:.08em;text-transform:uppercase">Website development &amp; SEO for small businesses in Bhubaneswar and beyond</p>
     <h1>
       Build Your Online Presence,
       <span class="hc-aside">Not Just a Website.</span>
