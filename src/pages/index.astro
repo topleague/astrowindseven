@@ -3,7 +3,6 @@ import Layout from '~/layouts/PageLayout.astro';
 import SxEffects from '~/components/sx/SxEffects.astro';
 import StructuredData from '~/components/common/StructuredData.astro';
 import { SITE, METADATA, I18N } from 'astrowind:config';
-import favIconSvg from '~/assets/favicons/favicon.svg';
 import { Icon } from 'astro-icon/components';
 
 import { Image } from 'astro:assets';
@@ -40,7 +39,7 @@ const structuredData = [
     '@id': organizationId,
     name: SITE?.name,
     url: SITE?.site,
-    logo: new URL(favIconSvg.src, SITE?.site).toString(),
+    logo: new URL('/favicon.svg', SITE?.site).toString(),
     telephone: '+91 94395 80258',
     address: {
       '@type': 'PostalAddress',
