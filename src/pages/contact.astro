@@ -203,10 +203,11 @@ const next = [
 
 <script>
   function initContactForm() {
-    const form = document.getElementById('contact-form');
+    const form = document.getElementById('contact-form') as HTMLFormElement | null;
     if (!form || form.dataset.ready) return;
     form.dataset.ready = '1';
-    const status = document.getElementById('contact-status');
+    const status = document.getElementById('contact-status') as HTMLElement | null;
+    if (!status) return;
     const endpoint = form.dataset.endpoint;
     const email = form.dataset.email;
 
@@ -225,7 +226,8 @@ const next = [
 
       let ok = true;
       [['name', name], ['email', /\S+@\S+\.\S+/.test(from) ? from : ''], ['message', message]].forEach(([field, value]) => {
-        const el = form.elements[field];
+        const el = form.querySelector<HTMLElement>(`[name="${field}"]`);
+        if (!el) return;
         el.classList.toggle('is-bad', !value);
         if (!value) ok = false;
       });
