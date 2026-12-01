@@ -1,5 +1,6 @@
 ---
 title: 'Terms and Conditions'
+description: 'Terms governing use of the Top League Technologies website, its published information, service enquiries and third-party links.'
 layout: '~/layouts/MarkdownLayout.astro'
 ---
 
