@@ -1,5 +1,6 @@
 ---
 title: 'Privacy Policy'
+description: 'How Top League Technologies collects, uses, stores and protects information when you visit our website or contact us.'
 layout: '~/layouts/MarkdownLayout.astro'
 ---
 
