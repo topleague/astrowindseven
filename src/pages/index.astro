@@ -53,8 +53,12 @@ const structuredData = [
     areaServed: ['Bhubaneswar', 'Odisha', 'India', 'Worldwide'],
     sameAs: [
       ...(METADATA?.twitter?.handle ? [`https://x.com/${METADATA.twitter.handle.replace(/^@/, '')}`] : []),
-      'https://www.linkedin.com/company/seo-content-writer/',
     ],
+    brand: {
+      '@type': 'Brand',
+      name: 'SEO Content Writer',
+      sameAs: ['https://www.linkedin.com/company/seo-content-writer/'],
+    },
     contactPoint: {
       '@type': 'ContactPoint',
       contactType: 'customer service',
