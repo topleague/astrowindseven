@@ -414,7 +414,8 @@ color: #000;
     display: block; color: var(--lime);
     background: linear-gradient(transparent 82%, rgba(217, 255, 67, .22) 82%); width: fit-content;
   }
-.sx-page .sx-hero p { font-size: clamp(18px, 1.7vw, 21px); line-height: 1.55; color: rgba(255, 255, 255, .8); max-width: 34em; margin: 0 0 34px; }
+.sx-page .sx-hero p { font-size: clamp(18px, 1.7vw, 21px); line-height: 1.55; color: rgba(255, 255, 255, .8); margin: 0 0 34px; }
+/* .sx-page .sx-hero p { font-size: clamp(18px, 1.7vw, 21px); line-height: 1.55; color: rgba(255, 255, 255, .8); max-width: 34em; margin: 0 0 34px; }*/
 .sx-page .sx-actions { display: flex; flex-wrap: wrap; gap: 12px; }
 .sx-page .sx-note { margin-top: 26px; font-size: 13px; color: rgba(255, 255, 255, .6); }
 /* ---------- Anatomy ---------- */
